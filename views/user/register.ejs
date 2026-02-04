@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Sign Up</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        /* Animated background */
+        body {
+            min-height: 100vh;
+            background: linear-gradient(
+                -45deg,
+                #6a11cb,
+                #2575fc,
+                #00c6ff,
+                #7f00ff
+            );
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Toast container */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: -350px;
+            min-width: 280px;
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            animation: slideIn 0.6s forwards, fadeOut 0.6s forwards 1.4s;
+            z-index: 9999;
+        }
+
+        .toast-success { background: #28a745; }
+        .toast-error { background: #dc3545; }
+
+        @keyframes slideIn { from { right: -350px; } to { right: 20px; } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+        /* Signup container */
+        .signup-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .signup-container h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        /* Input fields */
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; color: #555; }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.7rem 0.8rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus { border-color: #2575fc; }
+
+        /* Button */
+        .signup-btn {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 6px;
+            background: #2575fc;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .signup-btn:hover { background: #1a5ed8; transform: translateY(-1px); }
+
+        /* Footer text */
+        .footer-text { text-align: center; margin-top: 1rem; font-size: 0.85rem; color: #666; }
+        .footer-text a { color: #2575fc; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Flash messages -->
+    <% if (success && success.length > 0) { %>
+        <div class="toast toast-success">
+            <%= success[0] %>
+        </div>
+    <% } %>
+    <% if (error && error.length > 0) { %>
+        <div class="toast toast-error">
+            <%= error[0] %>
+        </div>
+    <% } %>
+
+    <!-- Signup form -->
+    <div class="signup-container">
+        <h2>Create Account</h2>
+
+        <form action="/api/auth/register" method="POST">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required />
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required />
+            </div>
+
+            <!-- Role field -->
+            <div class="form-group">
+                <label for="role">Role</label>
+                <select id="role" name="role" required>
+                    <option value="user" selected>User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+            <button type="submit" class="signup-btn">Sign Up</button>
+        </form>
+
+        <div class="footer-text">
+            Already have an account? <a href="/api/auth/login">Login</a>
+        </div>
+    </div>
+
+</body>
+</html>
